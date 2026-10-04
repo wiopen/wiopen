@@ -1,0 +1,23 @@
+name: Build Terser EXE
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install and Build
+        run: |
+          npm install
+          npm run build
+      - name: Compile to EXE via PKG
+        run: npx pkg bin/terser --targets node18-win-x64 --output terser.exe
+      - name: Upload Executable Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: terser-windows-exe
+          path: terser.exe
